@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Multimarcas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23e9c46a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='48' height='48' rx='13' fill='%230b0b0b' stroke='none'/%3E%3Cpath d='M36 12A17 17 0 1 0 36 36M16 32L24 14L32 32M20 26H28'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{--c:#e9c46a;background:#050505;color:#f5f5f5;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
+body[data-tema="POD"]{--c:#38bdf8}
+body[data-tema="Empréstimo"]{--c:#22c55e}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#ffffff07 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/48px 48px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.topo{position:sticky;top:0;z-index:5;background:#050505cc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{display:block;font-size:22px;line-height:1;letter-spacing:3px}
+.logo small{display:block;font-size:10px;letter-spacing:5px;color:#e9c46a;margin-top:4px}
+.btn{background:#fff;color:#000;border:0;border-radius:99px;padding:11px 22px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffffff26}
+.btn.alt{background:#161616;color:#fff;border:1px solid #333}
+.hero{text-align:center;padding-top:72px;padding-bottom:36px;background:radial-gradient(circle at top,#2a2313,transparent 65%)}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,#fff1b8,#e9c46a,#a8741a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:50px 0 18px;font-size:28px}
+h3.sec{margin:30px 0 12px;border-left:4px solid var(--c);padding-left:10px}
+p{color:#aaa}
+.produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
+.produto{--p:#e9c46a;font:inherit;color:#fff;cursor:pointer;text-align:center;padding:30px 20px 24px;border-radius:26px;
+  border:1px solid #262626;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--p) 18%,transparent),transparent 65%),#0e0e0e;transition:.25s}
+.produto:hover,.produto:focus-visible{transform:translateY(-8px);border-color:var(--p);box-shadow:0 18px 50px color-mix(in srgb,var(--p) 25%,transparent)}
+.produto svg{width:110px;height:130px;transition:.25s}
+.produto:hover svg{transform:scale(1.08) rotate(-4deg)}
+.produto b{display:block;font-size:22px;margin-top:14px}
+.produto small{display:block;color:var(--p);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#141414,#0b0b0b);border:1px solid #262626;border-radius:20px;padding:22px;transition:border-color .2s}
+.card:hover{border-color:var(--c)}
+#resumo .card{border-top:3px solid var(--c)}
+.num{font-size:26px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card.late{border-color:#e5484d}
+.card.today{border-color:#f5a524}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{display:inline-flex;align-items:center;gap:8px;background:#111;color:#aaa;border:1px solid #333;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.2s}
+.tab svg{width:22px;height:24px}
+.tab:hover{border-color:var(--c);color:#fff}
+.tab.on{background:var(--c);border-color:var(--c);color:#000}
+.tab.on svg{filter:brightness(0)}
+.tag{font-size:11px;border:1px solid #444;border-radius:99px;padding:2px 8px;margin-left:6px;color:#e9c46a}
+dialog{margin:auto;width:min(460px,94vw);background:#0e0e0e;color:#fff;border:1px solid var(--c);border-radius:20px;padding:22px}
+dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
+label{display:block;margin-top:10px;font-size:13px;color:#aaa}
+input,select{width:100%;padding:11px;background:#000;color:#fff;border:1px solid #333;border-radius:10px}
+input:focus,select:focus{outline:2px solid var(--c)}
+.row select,.row input{width:auto}
+.row input.busca{flex:1;min-width:200px}
+footer{text-align:center;padding:50px;color:#666}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+  <symbol id="i-pod" viewBox="0 0 100 180">
+    <rect x="36" y="4" width="28" height="30" rx="5" fill="#888"/>
+    <rect x="5" y="28" width="90" height="146" rx="20" fill="#111" stroke="#fff" stroke-width="6"/>
+    <rect x="18" y="134" width="64" height="24" rx="12" fill="#050505" stroke="#38bdf8" stroke-width="3"/>
+    <text x="50" y="151" text-anchor="middle" font-size="15" font-family="system-ui" fill="#fff">99 99</text>
+  </symbol>
+  <symbol id="i-roupa" viewBox="0 0 140 140">
+    <path d="M46 8C50 36 90 36 94 8L136 32L121 65L105 59V132H35V59L19 65L4 32Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-emp" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="74" fill="none" stroke="#22c55e" stroke-width="8"/>
+    <path d="M103 53C88 42 57 44 57 63C57 83 105 76 105 98C105 118 72 120 54 106M80 30V130" fill="none" stroke="#22c55e" stroke-width="13"/>
+  </symbol>
+  <symbol id="i-todos" viewBox="0 0 48 48">
+    <g fill="none" stroke="#e9c46a" stroke-width="4" stroke-linecap="round">
+      <circle cx="18" cy="16" r="8"/><path d="M4 42c0-19 28-19 28 0M32 9c9 1 9 13 0 14M37 29c5 2 7 7 7 13"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="topo">
+<header class="wrap">
+  <div class="logo">
+    <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="42" y2="42">
+          <stop offset="0" stop-color="#fff1b8"/>
+          <stop offset=".5" stop-color="#e9c46a"/>
+          <stop offset="1" stop-color="#a8741a"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="46" height="46" rx="13" fill="#0b0b0b" stroke="url(#ouro)"/>
+      <path d="M36 12A17 17 0 1 0 36 36" stroke="url(#ouro)" stroke-width="4"/>
+      <path d="M16 32L24 14L32 32M20 26H28" stroke="#fff" stroke-width="3"/>
+      <circle cx="39" cy="24" r="2.5" fill="url(#ouro)"/>
+    </svg>
+    <div><b>AC</b><small>MULTIMARCAS</small></div>
+  </div>
+  <a class="btn" href="#painel">Acessar painel</a>
+</header>
+</div>
+
+<section class="hero wrap">
+  <h1>Vendas, empréstimos<br><span>e clientes num só lugar.</span></h1>
+  <p>Acompanhe cada parcela, avise o cliente pelo WhatsApp e veja quanto já voltou para o caixa.</p>
+</section>
+
+<section class="produtos wrap">
+  <button class="produto" style="--p:#38bdf8" onclick="ir('POD')">
+    <svg><use href="#i-pod"/></svg><b>Venda de POD</b><small id="t-POD"></small>
+  </button>
+  <button class="produto" style="--p:#e9c46a" onclick="ir('Roupas')">
+    <svg><use href="#i-roupa"/></svg><b>Roupas masculinas</b><small id="t-Roupas"></small>
+  </button>
+  <button class="produto" style="--p:#22c55e" onclick="ir('Empréstimo')">
+    <svg><use href="#i-emp"/></svg><b>Empréstimos</b><small id="t-Empréstimo"></small>
+  </button>
+</section>
+
+<main class="wrap">
+  <section id="painel">
+    <h2>Painel</h2>
+    <div class="tabs" id="abas"></div>
+    <div class="tabs" id="subabas"></div>
+
+    <div id="areaLanc">
+      <button class="btn" onclick="abrir(aba)">+ Novo lançamento</button>
+      <h3 class="sec">Faturamento</h3>
+      <div class="row">
+        <select id="periodo" onchange="render()">
+          <option value="7">Recebido nos últimos 7 dias</option>
+          <option value="30">Recebido nos últimos 30 dias</option>
+          <option value="0">Todo o período</option>
+        </select>
+        <span>
+          Multa % <input id="multa" type="number" min="0" step="0.1" style="width:80px">
+          Juros ao dia % <input id="juros" type="number" min="0" step="0.01" style="width:80px">
+        </span>
+      </div>
+      <div class="grid" id="resumo"></div>
+      <h3 class="sec">Pendências</h3>
+      <div id="pendencias"></div>
+      <h3 class="sec">Histórico</h3>
+      <div id="historico"></div>
+    </div>
+
+    <div id="areaCli">
+      <div class="row">
+        <input class="busca" id="busca" placeholder="Buscar por nome, CPF ou WhatsApp" oninput="renderClientes()">
+        <button class="btn" onclick="novoCliente()">+ Cadastrar cliente</button>
+      </div>
+      <p id="contagem" style="margin-bottom:10px"></p>
+      <div id="clientes"></div>
+    </div>
+
+    <h2>Backup</h2>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" onclick="exportar()">Baixar backup</button>
+      <label>Restaurar <input type="file" accept=".json" onchange="importar(this)"></label>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="form">
+    <h3 id="titulo"></h3>
+    <label>Cliente já cadastrado <select id="escolher"></select></label>
+    <label>Cliente <input name="cliente" required></label>
+    <label>WhatsApp com DDD <input name="zap" inputmode="numeric" required></label>
+    <label>CPF <input name="cpf" class="cpf" maxlength="14"></label>
+    <label>Foto do cliente ou documento <input name="foto" type="file" accept="image/*"></label>
+    <label id="lModelo">Modelo <input name="modelo"></label>
+    <label id="lEmprestado">Valor emprestado R$ <input name="emprestado" type="number" step="0.01" min="0.01"></label>
+    <label>Valor total a receber R$ <input name="valor" type="number" step="0.01" min="0.01" required></label>
+    <label>Número de parcelas <input name="n" type="number" min="1" max="360" value="1" required></label>
+    <label>Parcelas <select name="freq" id="freq"></select></label>
+    <label>Primeiro vencimento <input name="venc" type="date" required></label>
+    <label>Forma de pagamento <select name="forma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label>
+    <div class="row" style="margin-top:18px">
+      <button type="button" class="btn alt" onclick="dlg.close()">Cancelar</button>
+      <button class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgCli">
+  <form id="formCli">
+    <h3>Cadastrar cliente</h3>
+    <label>Nome <input name="cliente" required></label>
+    <label>WhatsApp com DDD <input name="zap" inputmode="numeric" required></label>
+    <label>CPF <input name="cpf" class="cpf" maxlength="14"></label>
+    <label>Foto do cliente ou documento <input name="foto" type="file" accept="image/*"></label>
+    <div class="row" style="margin-top:18px">
+      <button type="button" class="btn alt" onclick="dlgCli.close()">Cancelar</button>
+      <button class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>AC Multimarcas</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const dlg = $('dlg'), form = $('form'), dlgCli = $('dlgCli'), formCli = $('formCli');
+const NOMES = {POD:'POD', Roupas:'Roupas', 'Empréstimo':'Empréstimos', Todos:'Todos os clientes'};
+const ICONES = {POD:'i-pod', Roupas:'i-roupa', 'Empréstimo':'i-emp', Todos:'i-todos'};
+let db = JSON.parse(localStorage.getItem('jp') || '{"vendas":[],"multa":2,"juros":0.33}');
+let tipo, aba = 'POD', sub = 'lanc';
+
+const brl = c => (c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const data = s => new Date(s+'T00:00');
+const br = s => data(s).toLocaleDateString('pt-BR');
+const dias = s => Math.round((data(iso(new Date())) - data(s)) / 864e5);
+const num = s => String(s ?? '').replace(/\D/g,'');
+const linkZap = z => 'https://wa.me/' + (z.length > 11 ? z : '55' + z);
+
+function salvar(){
+  try { localStorage.setItem('jp', JSON.stringify(db)); return true; }
+  catch { alert('Armazenamento cheio. Não foi salvo.'); return false; }
+}
+
+// Cadastra o cliente na base ou atualiza se já existir (mesmo CPF ou WhatsApp)
+function registrar(d, t){
+  const cpf = num(d.cpf), zap = num(d.zap);
+  let c = db.clientes.find(x => cpf && num(x.cpf) === cpf)
+       || db.clientes.find(x => x.zap === zap && (!cpf || !x.cpf));
+  if (!c) {
+    c = {id: db.clientes.reduce((m, x) => Math.max(m, x.id), 0) + 1, cpf:'', foto:'', tipos:[]};
+    db.clientes.push(c);
+  }
+  c.nome = d.cliente;
+  c.zap = zap;
+  if (d.cpf) c.cpf = d.cpf;
+  if (d.foto) c.foto = d.foto;
+  if (t && !c.tipos.includes(t)) c.tipos.push(t);
+  return c;
+}
+
+// Traz para a base os clientes que já estavam nos lançamentos antigos
+if (!db.clientes) {
+  db.clientes = [];
+  db.vendas.forEach(v => v.clienteId = registrar({cliente:v.cliente, zap:v.zap, cpf:v.cpf}, v.tipo).id);
+  salvar();
+}
+
+const fotoDe = c => c.foto || [...db.vendas].reverse().find(v => v.clienteId === c.id && v.foto)?.foto || '';
+
+function abrir(t, clienteId){
+  tipo = t;
+  form.reset();
+  const emp = t === 'Empréstimo';
+  $('titulo').textContent = emp ? 'Novo empréstimo' : 'Venda: ' + t;
+  $('lModelo').hidden = emp;
+  $('lEmprestado').hidden = !emp;
+  form.modelo.required = !emp;
+  form.emprestado.required = emp;
+  form.cpf.required = emp;
+  $('freq').innerHTML = (emp ? ['Diária'] : []).concat('Semanal','Mensal')
+    .map(x => `<option>${x}</option>`).join('');
+  $('escolher').innerHTML = '<option value="">Novo cliente</option>' +
+    [...db.clientes].sort((a,b) => a.nome.localeCompare(b.nome))
+      .map(c => `<option value="${c.id}">${esc(c.nome)} - ${esc(c.zap)}</option>`).join('');
+  $('escolher').value = clienteId || '';
+  preencher();
+  dlg.showModal();
+}
+
+function preencher(){
+  const c = db.clientes.find(x => x.id === +$('escolher').value);
+  form.cliente.value = c?.nome || '';
+  form.zap.value = c?.zap || '';
+  form.cpf.value = c?.cpf || '';
+}
+$('escolher').onchange = preencher;
+
+document.querySelectorAll('.cpf').forEach(el => el.oninput = () => el.value = num(el.value)
+  .replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'));
+
+function vencimento(inicio, i, freq){
+  const d = data(inicio);
+  if (freq === 'Mensal') {
+    const dia = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + i);
+    d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth()+1, 0).getDate()));
+  } else d.setDate(d.getDate() + i * (freq === 'Semanal' ? 7 : 1));
+  return iso(d);
+}
+
+async function reduzir(file){
+  if (!file || !file.size) return '';
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = img.width * k;
+  c.height = img.height * k;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .7);
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  const total = Math.round(f.valor * 100), n = +f.n, base = Math.floor(total / n);
+  const foto = await reduzir(f.foto);
+  const antes = JSON.stringify(db);
+  const id = +$('escolher').value;
+  let c = db.clientes.find(x => x.id === id);
+  if (c) {
+    Object.assign(c, {nome:f.cliente, zap:num(f.zap), cpf:f.cpf});
+    if (!c.tipos.includes(tipo)) c.tipos.push(tipo);
+  } else c = registrar({cliente:f.cliente, zap:f.zap, cpf:f.cpf}, tipo);
+  db.vendas.push({
+    id: Date.now(), tipo, clienteId: c.id,
+    cliente: f.cliente, zap: num(f.zap), cpf: f.cpf,
+    modelo: f.modelo, forma: f.forma, freq: f.freq,
+    total, saiu: Math.round(f.emprestado * 100),
+    foto,
+    parcelas: Array.from({length:n}, (_, i) => ({
+      v: i === n-1 ? total - base*(n-1) : base,
+      venc: vencimento(f.venc, i, f.freq),
+      pago: null, recebido: 0
+    }))
+  });
+  if (salvar()) { dlg.close(); render(); }
+  else db = JSON.parse(antes);
+};
+
+function novoCliente(){
+  formCli.reset();
+  dlgCli.showModal();
+}
+
+formCli.onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(formCli));
+  f.foto = await reduzir(f.foto);
+  const antes = JSON.stringify(db);
+  registrar(f, aba === 'Todos' ? null : aba);
+  if (salvar()) { dlgCli.close(); render(); }
+  else db = JSON.parse(antes);
+};
+
+function atualizado(p){
+  const atraso = dias(p.venc);
+  return atraso > 0 ? Math.round(p.v * (1 + db.multa/100 + db.juros/100 * atraso)) : p.v;
+}
+
+function receber(id, i){
+  const p = db.vendas.find(v => v.id === id).parcelas[i];
+  const valor = atualizado(p);
+  if (!confirm('Confirmar recebimento de ' + brl(valor) + '?')) return;
+  p.pago = iso(new Date());
+  p.recebido = valor;
+  salvar(); render();
+}
+
+function excluir(id){
+  if (!confirm('Excluir este lançamento e todas as parcelas? O cliente continua na base.')) return;
+  const v = db.vendas.find(x => x.id === id);
+  const c = db.clientes.find(x => x.id === v.clienteId);
+  if (c && !c.foto) c.foto = v.foto;
+  db.vendas = db.vendas.filter(x => x.id !== id);
+  salvar(); render();
+}
+
+function excluirCliente(id){
+  if (db.vendas.some(v => v.clienteId === id))
+    return alert('Este cliente tem lançamentos. Exclua os lançamentos primeiro.');
+  if (!confirm('Excluir este cliente da base?')) return;
+  db.clientes = db.clientes.filter(c => c.id !== id);
+  salvar(); render();
+}
+
+function abrirFoto(src){
+  const w = window.open();
+  w.document.body.innerHTML = `<img src="${esc(src)}" style="max-width:100%">`;
+}
+const verFoto = id => abrirFoto(db.vendas.find(v => v.id === id).foto);
+const verFotoCliente = id => abrirFoto(fotoDe(db.clientes.find(c => c.id === id)));
+
+function trocar(a, s){
+  aba = a;
+  sub = a === 'Todos' ? 'cli' : s;
+  $('busca').value = '';
+  render();
+}
+
+function ir(a){
+  trocar(a, 'lanc');
+  $('painel').scrollIntoView();
+}
+
+function renderClientes(){
+  const q = $('busca').value.toLowerCase().trim(), qn = num(q);
+  const base = db.clientes.filter(c => aba === 'Todos' || c.tipos.includes(aba));
+  const lista = base.filter(c => !q || c.nome.toLowerCase().includes(q)
+      || (qn && (c.zap.includes(qn) || num(c.cpf).includes(qn))))
+    .sort((a,b) => a.nome.localeCompare(b.nome));
+  $('contagem').textContent = `${base.length} cliente(s) nesta lista`;
+  $('clientes').innerHTML = lista.map(c => {
+    const vs = db.vendas.filter(v => v.clienteId === c.id && (aba === 'Todos' || v.tipo === aba));
+    const falta = vs.flatMap(v => v.parcelas).filter(p => !p.pago).reduce((s,p) => s + atualizado(p), 0);
+    return `<div class="card row">
+      <div><b>${esc(c.nome)}</b>${c.tipos.map(t => `<span class="tag">${NOMES[t]}</span>`).join('')}
+        <p>WhatsApp: ${esc(c.zap)} · CPF: ${esc(c.cpf) || '-'} · ${vs.length} lançamento(s) · Em aberto: ${brl(falta)}</p></div>
+      <div>
+        <a class="btn alt" target="_blank" href="${linkZap(c.zap)}">WhatsApp</a>
+        ${fotoDe(c) ? `<button class="btn alt" onclick="verFotoCliente(${c.id})">Foto</button>` : ''}
+        ${aba !== 'Todos' ? `<button class="btn" onclick="abrir(aba,${c.id})">Lançar</button>` : ''}
+        <button class="btn alt" onclick="excluirCliente(${c.id})">Excluir</button>
+      </div></div>`;
+  }).join('') || '<p>Nenhum cliente encontrado.</p>';
+}
+
+function render(){
+  document.body.dataset.tema = aba;
+  ['POD','Roupas','Empréstimo'].forEach(t => {
+    const aberto = db.vendas.filter(v => v.tipo === t).flatMap(v => v.parcelas)
+      .filter(p => !p.pago).reduce((s,p) => s + atualizado(p), 0);
+    $('t-' + t).textContent = 'A receber: ' + brl(aberto);
+  });
+  $('abas').innerHTML = Object.keys(NOMES).map(a =>
+    `<button class="tab ${a === aba ? 'on' : ''}" onclick="trocar('${a}','lanc')"><svg><use href="#${ICONES[a]}"/></svg>${NOMES[a]}</button>`).join('');
+  $('subabas').hidden = aba === 'Todos';
+  $('subabas').innerHTML = [['lanc','Lançamentos'],['cli','Clientes']].map(([s,n]) =>
+    `<button class="tab ${s === sub ? 'on' : ''}" onclick="trocar(aba,'${s}')">${n}</button>`).join('');
+  $('areaLanc').hidden = sub !== 'lanc';
+  $('areaCli').hidden = sub !== 'cli';
+  renderClientes();
+  if (aba === 'Todos') return;
+
+  const per = +$('periodo').value;
+  const vendas = db.vendas.filter(v => v.tipo === aba);
+  const ps = vendas.flatMap(v => v.parcelas);
+  const soma = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const emp = aba === 'Empréstimo';
+
+  $('resumo').innerHTML = [
+    ['Recebido', soma(ps.filter(p => p.pago && (!per || dias(p.pago) < per)), p => p.recebido)],
+    [emp ? 'Emprestado' : 'Vendido', soma(vendas, v => emp ? v.saiu : v.total)],
+    ['A receber', soma(ps.filter(p => !p.pago), p => p.v)],
+    ['Atrasado com juros', soma(ps.filter(p => !p.pago && dias(p.venc) > 0), atualizado)]
+  ].map(([n,v]) => `<div class="card"><p>${n}</p><div class="num">${brl(v)}</div></div>`).join('');
+
+  const pend = vendas.flatMap(v => v.parcelas.map((p, i) => ({v, p, i})))
+    .filter(x => !x.p.pago && dias(x.p.venc) >= -7)
+    .sort((a, b) => a.p.venc.localeCompare(b.p.venc));
+
+  $('pendencias').innerHTML = pend.map(({v, p, i}) => {
+    const d = dias(p.venc);
+    const msg = `Olá, ${v.cliente}! Aqui é da AC Multimarcas. Sua parcela ${i+1}/${v.parcelas.length} de ${brl(atualizado(p))} ${d > 0 ? 'venceu' : 'vence'} em ${br(p.venc)}.`;
+    return `<div class="card row ${d > 0 ? 'late' : d === 0 ? 'today' : ''}">
+      <div><b>${esc(v.cliente)}</b> ${esc(v.modelo)}
+        <p>Parcela ${i+1}/${v.parcelas.length} · ${br(p.venc)} · ${d > 0 ? d + ' dia(s) de atraso' : d === 0 ? 'vence hoje' : 'a vencer'}</p></div>
+      <div><b>${brl(atualizado(p))}</b>
+        <a class="btn alt" target="_blank" href="${linkZap(v.zap)}?text=${encodeURIComponent(msg)}">WhatsApp</a>
+        <button class="btn" onclick="receber(${v.id},${i})">Receber</button></div></div>`;
+  }).join('') || '<p>Nenhuma pendência para os próximos 7 dias.</p>';
+
+  $('historico').innerHTML = vendas.map(v => `<div class="card row">
+    <div><b>${esc(v.cliente)}</b> ${esc(v.modelo)}
+      <p>CPF: ${esc(v.cpf) || '-'} · ${brl(v.total)} · ${v.freq} · ${esc(v.forma)} · ${v.parcelas.filter(p => p.pago).length}/${v.parcelas.length} pagas</p></div>
+    <div>${v.foto ? `<button class="btn alt" onclick="verFoto(${v.id})">Foto</button>` : ''}
+      <button class="btn alt" onclick="excluir(${v.id})">Excluir</button></div></div>`).join('')
+    || '<p>Nenhum lançamento ainda.</p>';
+}
+
+function exportar(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], {type:'application/json'}));
+  a.download = 'backup-ac-multimarcas.json';
+  a.click();
+}
+
+async function importar(el){
+  try {
+    const novo = JSON.parse(await el.files[0].text());
+    if (!Array.isArray(novo.vendas)) throw 0;
+    if (confirm('Substituir os dados atuais pelo backup?')) { db = novo; salvar(); location.reload(); }
+  } catch { alert('Arquivo de backup inválido.'); }
+}
+
+['multa','juros'].forEach(k => {
+  $(k).value = db[k];
+  $(k).onchange = () => { db[k] = +$(k).value; salvar(); render(); };
+});
+render();
+</script>
+</body>
+</html>
